@@ -94,7 +94,7 @@ maintainer, then re-checks `COVERAGE.md` against the new numbering.
 ## The site
 
 The library is to be published at `fouriermukai.github.io`, a static site in the style of the
-Stacks Project that is built at a later stage (after wave B, before the first release).  It is
+Stacks Project that is built at a later stage (after wave C, before the first release).  It is
 generated from the repository, so that every fact has one source:
 
 * parts are the top directories of `FourierMukai/`; chapters are subject directories; sections are
