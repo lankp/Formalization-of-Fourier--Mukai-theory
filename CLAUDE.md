@@ -87,6 +87,30 @@ maintainer supplies one for that version); LaTeX written for the papers follows
 stable).  Do not edit them: only the orchestrator replaces them with a version from the
 maintainer, then re-checks `COVERAGE.md` against the new numbering.
 
+## The site
+
+The library is to be published at `fouriermukai.github.io`, a static site in the style of the
+Stacks Project that is built at a later stage (after wave B, before the first release).  It is
+generated from the repository, so that every fact has one source:
+
+* parts are the top directories of `FourierMukai/` and a part "Papers" from
+  `FourierMukaiTest/<key>/`; chapters are subject directories; sections are modules, opened by
+  their module docstrings; items are declarations: the docstring rendered as TeX, the Lean
+  statement, the axioms, what it uses and what uses it, and a link to its source at the release
+  commit;
+* each numbered result of a manuscript has a page at its tag `<key>:<TeX label>`: the printed
+  statement from `manuscripts/<key>/main.tex`, its declaration, how the two relate, and its row
+  of `COVERAGE.md`;
+* items receive permanent tags at the first release (a tags file from tag to declaration), so
+  links survive renames; Stacks tags link to the Stacks Project's pages;
+* a Lean script exports the declarations and a Python generator renders the pages with MathJax;
+  the pages are published in the repository `fouriermukai.github.io`, to which the
+  orchestrator asks the maintainer for access when the task starts.
+
+No text of the Stacks Project (GNU FDL) is copied; the site keeps the Apache 2.0 notices and
+attribution of Mathlib and AxiomMath; before it shows printed statements,
+`manuscripts/README.md` states the licence of the manuscripts, which the maintainer decides.
+
 ## Building
 
 Lean `v4.35.0`, Mathlib `v4.35.0`, AxiomMath/Stacks `f56a316` (pinned until wave C).
@@ -169,8 +193,9 @@ Report the outcome of each step; say which were skipped.
   updates `COVERAGE.md` by TeX label (`scripts/coverage_row.py`), regenerates `TODO.md`
   (`scripts/todo.py`) and `PROGRESS.md` (`scripts/progress.py`), pushes `main`, and gives the
   worker its next task.  **Every Markdown file is brought up to date after each finished task**,
-  merged or not (`README.md`, this file, `docs/`, `results/`).  `python3
-  scripts/check_docs.py` must report no problem.
+  merged or not (`README.md`, this file, `docs/`, `results/`), and information that is
+  outdated, repeated or no longer needed is removed.  `python3 scripts/check_docs.py` must
+  report no problem.
 * **Usage.**  At most six sessions work at once, the verifier included; a session stopped by a
   usage limit waits and is resumed after the reset.
 * **Documentation describes the current state only**, in the present tense: no history, no
