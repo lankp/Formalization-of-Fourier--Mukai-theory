@@ -1,0 +1,240 @@
+@RelativeWeakApprox.PaperM2.PaperSetupMainMinimal.satisfiesPaperWA_iff : ∀ {DZ : Type u_3} {D : Type u_2}
+  {DU : Type u_4} [inst : CategoryTheory.Category.{u_1, u_3} DZ] [inst_1 : CategoryTheory.Category.{u_1, u_2} D]
+  [inst_2 : CategoryTheory.Category.{u_1, u_4} DU] [inst_3 : CategoryTheory.Preadditive DZ]
+  [inst_4 : CategoryTheory.Preadditive D] [inst_5 : CategoryTheory.Preadditive DU]
+  [inst_6 : CategoryTheory.Limits.HasZeroObject DZ] [inst_7 : CategoryTheory.Limits.HasZeroObject D]
+  [inst_8 : CategoryTheory.Limits.HasZeroObject DU] [inst_9 : CategoryTheory.HasShift DZ ℤ]
+  [inst_10 : CategoryTheory.HasShift D ℤ] [inst_11 : CategoryTheory.HasShift DU ℤ]
+  [inst_12 : ∀ (n : ℤ), (CategoryTheory.shiftFunctor DZ n).Additive]
+  [inst_13 : ∀ (n : ℤ), (CategoryTheory.shiftFunctor D n).Additive]
+  [inst_14 : ∀ (n : ℤ), (CategoryTheory.shiftFunctor DU n).Additive] [inst_15 : CategoryTheory.Pretriangulated DZ]
+  [inst_16 : CategoryTheory.Pretriangulated D] [inst_17 : CategoryTheory.Pretriangulated DU]
+  [inst_18 : CategoryTheory.IsTriangulated DZ] [inst_19 : CategoryTheory.IsTriangulated D]
+  [inst_20 : CategoryTheory.IsTriangulated DU] (S : RelativeWeakApprox.PaperM2.PaperSetupMainMinimal DZ D DU)
+  [CategoryTheory.Limits.HasCoproducts DZ] [CategoryTheory.Limits.HasCoproducts D]
+  [CategoryTheory.Limits.HasCoproducts DU],
+  (∀ (G : D),
+      RelativeWeakApprox.IsPaperGenerator G →
+        RelativeWeakApprox.IsCompactAb G → RelativeWeakApprox.IsClassicalGeneratorOnCompacts G) →
+    (RelativeWeakApprox.PaperM2.SatisfiesPaperWA D ↔
+      ∃ N, ∀ (n : ℤ), N ≤ n → ∀ (f : S.G' ⟶ (CategoryTheory.shiftFunctor D n).obj S.G'), f = 0)
+@RelativeWeakApprox.PaperHypothesesW6.satisfiesPaperWA_iff_eventually_hom_shift_eq_zero : ∀ {DZ : Type u_2}
+  {D : Type u_3} {DU : Type u_4} [inst : CategoryTheory.Category.{u_1, u_2} DZ]
+  [inst_1 : CategoryTheory.Category.{u_1, u_3} D] [inst_2 : CategoryTheory.Category.{u_1, u_4} DU]
+  [inst_3 : CategoryTheory.Preadditive DZ] [inst_4 : CategoryTheory.Preadditive D]
+  [inst_5 : CategoryTheory.Preadditive DU] [inst_6 : CategoryTheory.Limits.HasZeroObject DZ]
+  [inst_7 : CategoryTheory.Limits.HasZeroObject D] [inst_8 : CategoryTheory.Limits.HasZeroObject DU]
+  [inst_9 : CategoryTheory.HasShift DZ ℤ] [inst_10 : CategoryTheory.HasShift D ℤ]
+  [inst_11 : CategoryTheory.HasShift DU ℤ] [inst_12 : ∀ (n : ℤ), (CategoryTheory.shiftFunctor DZ n).Additive]
+  [inst_13 : ∀ (n : ℤ), (CategoryTheory.shiftFunctor D n).Additive]
+  [inst_14 : ∀ (n : ℤ), (CategoryTheory.shiftFunctor DU n).Additive] [inst_15 : CategoryTheory.Pretriangulated DZ]
+  [inst_16 : CategoryTheory.Pretriangulated D] [inst_17 : CategoryTheory.Pretriangulated DU]
+  [inst_18 : CategoryTheory.IsTriangulated DZ] [inst_19 : CategoryTheory.IsTriangulated D]
+  [inst_20 : CategoryTheory.IsTriangulated DU] [CategoryTheory.Limits.HasCoproducts DZ]
+  [CategoryTheory.Limits.HasCoproducts D] [CategoryTheory.Limits.HasCoproducts DU]
+  (R : RelativeWeakApprox.Recollement DZ D DU),
+  RelativeWeakApprox.PaperM2.SatisfiesPaperWA DZ →
+    RelativeWeakApprox.PaperM2.SatisfiesPaperWA DU →
+      ∀ (G' : D),
+        RelativeWeakApprox.IsCompactAb G' →
+          RelativeWeakApprox.IsPaperGenerator G' →
+            (∀ (G : D),
+                RelativeWeakApprox.IsPaperGenerator G →
+                  RelativeWeakApprox.IsCompactAb G → RelativeWeakApprox.IsClassicalGeneratorOnCompacts G) →
+              (∀ (G : DZ),
+                  RelativeWeakApprox.IsPaperGenerator G →
+                    RelativeWeakApprox.IsCompactAb G → RelativeWeakApprox.IsClassicalGeneratorOnCompacts G) →
+                (RelativeWeakApprox.PaperM2.SatisfiesPaperWA D ↔
+                  ∃ N, ∀ (n : ℤ), N ≤ n → ∀ (f : G' ⟶ (CategoryTheory.shiftFunctor D n).obj G'), f = 0)
+'RelativeWeakApprox.PaperM2.PaperSetupMainMinimal.satisfiesPaperWA_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeWeakApprox.PaperHypothesesW6.satisfiesPaperWA_iff_eventually_hom_shift_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+RelativeFM.PrincipalNeemanM1.satisfiesPaperWA : ∀ (A : Type u_1) [inst : CommRing A] (f : A),
+  RelativeWeakApprox.IsCompactAb (RelativeFM.ringObject A) →
+    RelativeWeakApprox.PaperM2.SatisfiesPaperWA (RelativeFM.AffineDZ A f)
+RelativeFM.IdealNeemanM1.satisfiesPaperWA_idealSupported : ∀ (A : Type u_1) [inst : CommRing A] (fs : List A),
+  RelativeWeakApprox.IsCompactAb (RelativeFM.ringObject A) →
+    RelativeWeakApprox.PaperM2.SatisfiesPaperWA
+      (RelativeFM.NeemanFiniteSupportM4.AffineDZIdeal A (RelativeFM.FiniteKoszulM1.functionIdeal A fs))
+RelativeFM.AffineSupportedSchemeBaseM1.neemanSupported_of_qc_closedComplement : ∀ (A : Type u_1) [inst : CommRing A],
+  (∀ (fs : List A),
+      RelativeFM.AffineSupportedSchemeBaseM1.AffineSupportedSchemeComparisonInput A
+        (RelativeFM.FiniteKoszulM1.functionIdeal A fs)) →
+    RelativeWeakApprox.IsCompactAb (RelativeFM.ringObject A) →
+      ∀ (Z : TopologicalSpace.Closeds ↥(AlgebraicGeometry.Spec ↧A)),
+        RelativeFM.SchemeNeemanFiniteCoverAssemblyM5.IsCompactClosedComplement Z →
+          RelativeFM.SchemeWeakApproxStatementM1.NeemanSupportedWeakApproximability (AlgebraicGeometry.Spec ↧A) Z
+RelativeFM.AffineSupportedSchemeBaseM1.neemanSupportedWeakApproximability_of_isAffine : (∀ (A : Type u_1)
+    [inst : CommRing A] (fs : List A),
+    RelativeFM.AffineSupportedSchemeBaseM1.AffineSupportedSchemeComparisonInput A
+      (RelativeFM.FiniteKoszulM1.functionIdeal A fs)) →
+  (∀ (A : Type u_1) [inst : CommRing A], RelativeWeakApprox.IsCompactAb (RelativeFM.ringObject A)) →
+    ∀ (X : AlgebraicGeometry.Scheme) [AlgebraicGeometry.IsAffine X] (Z : TopologicalSpace.Closeds ↥X),
+      RelativeFM.SchemeNeemanFiniteCoverAssemblyM5.IsCompactClosedComplement Z →
+        RelativeFM.SchemeWeakApproxStatementM1.NeemanSupportedWeakApproximability X Z
+RelativeFM.NeemanAffineSupport.satisfiesPaperWA_of_fg : ∀ (A : Type u_1) [inst : CommRing A] (I : Ideal A),
+  I.FG → RelativeWeakApprox.PaperM2.SatisfiesPaperWA (RelativeFM.NeemanFiniteSupportM4.AffineDZIdeal A I)
+@RelativeFM.SphericalTwist.isEquivalence_twist : ∀ {C : Type u_2} [inst : CategoryTheory.Category.{u_1, u_2} C]
+  [inst_1 : CategoryTheory.Preadditive C] [inst_2 : CategoryTheory.Limits.HasZeroObject C]
+  [inst_3 : CategoryTheory.HasShift C ℤ] [inst_4 : ∀ (n : ℤ), (CategoryTheory.shiftFunctor C n).Additive]
+  [inst_5 : CategoryTheory.Pretriangulated C] (E : C) (d : ℤ),
+  d ≠ 0 →
+    (∀ (t : E ⟶ E), t ≠ 0 → CategoryTheory.IsIso t) →
+      ∀ (θ : E ⟶ (CategoryTheory.shiftFunctor C d).obj E),
+        θ ≠ 0 →
+          (∀ (g : E ⟶ (CategoryTheory.shiftFunctor C d).obj E), ∃ t, g = CategoryTheory.CategoryStruct.comp t θ) →
+            (∀ (g : E ⟶ (CategoryTheory.shiftFunctor C d).obj E),
+                ∃ t, g = CategoryTheory.CategoryStruct.comp θ ((CategoryTheory.shiftFunctor C d).map t)) →
+              (∀ (n : ℤ), n ≠ 0 → n ≠ d → ∀ (g : E ⟶ (CategoryTheory.shiftFunctor C n).obj E), g = 0) →
+                (∀ (F : C) (n : ℤ),
+                    ∃ s,
+                      ∀ (b : (CategoryTheory.shiftFunctor C n).obj E ⟶ F),
+                        ∃ c,
+                          b =
+                            ∑ a ∈ s,
+                              CategoryTheory.CategoryStruct.comp ((CategoryTheory.shiftFunctor C n).map (c a)) a) →
+                  (∀ (F : C), {n | ∃ b, b ≠ 0}.Finite) →
+                    (∀ (F : C),
+                        (∀ (n : ℤ) (a : (CategoryTheory.shiftFunctor C n).obj E ⟶ F), a = 0) →
+                          ∀ (n : ℤ) (b : F ⟶ (CategoryTheory.shiftFunctor C n).obj E), b = 0) →
+                      ∀ (G : CategoryTheory.Functor C C) (ev : G ⟶ CategoryTheory.Functor.id C)
+                        (coev :
+                          (F : C) →
+                            (n : ℤ) →
+                              ((CategoryTheory.shiftFunctor C n).obj E ⟶ F) →+
+                                ((CategoryTheory.shiftFunctor C n).obj E ⟶ G.obj F)),
+                        (∀ (F : C) (n : ℤ) (t : E ⟶ E) (a : (CategoryTheory.shiftFunctor C n).obj E ⟶ F),
+                            (coev F n)
+                                (CategoryTheory.CategoryStruct.comp ((CategoryTheory.shiftFunctor C n).map t) a) =
+                              CategoryTheory.CategoryStruct.comp ((CategoryTheory.shiftFunctor C n).map t)
+                                ((coev F n) a)) →
+                          (∀ (F : C) (n : ℤ) (a : (CategoryTheory.shiftFunctor C n).obj E ⟶ F),
+                              CategoryTheory.CategoryStruct.comp ((coev F n) a) (ev.app F) = a) →
+                            (∀ {F F' : C} (φ : F ⟶ F') (n : ℤ) (a : (CategoryTheory.shiftFunctor C n).obj E ⟶ F),
+                                CategoryTheory.CategoryStruct.comp ((coev F n) a) (G.map φ) =
+                                  (coev F' n) (CategoryTheory.CategoryStruct.comp a φ)) →
+                              (∀ (F X : C)
+                                  (f :
+                                    (n : ℤ) →
+                                      ((CategoryTheory.shiftFunctor C n).obj E ⟶ F) →+
+                                        ((CategoryTheory.shiftFunctor C n).obj E ⟶ X)),
+                                  (∀ (n : ℤ) (t : E ⟶ E) (a : (CategoryTheory.shiftFunctor C n).obj E ⟶ F),
+                                      (f n)
+                                          (CategoryTheory.CategoryStruct.comp ((CategoryTheory.shiftFunctor C n).map t)
+                                            a) =
+                                        CategoryTheory.CategoryStruct.comp ((CategoryTheory.shiftFunctor C n).map t)
+                                          ((f n) a)) →
+                                    ∃! ψ,
+                                      ∀ (n : ℤ) (a : (CategoryTheory.shiftFunctor C n).obj E ⟶ F),
+                                        CategoryTheory.CategoryStruct.comp ((coev F n) a) ψ = (f n) a) →
+                                ∀ (T : CategoryTheory.Functor C C) [T.IsLeftAdjoint]
+                                  (ι : CategoryTheory.Functor.id C ⟶ T)
+                                  (δ : T ⟶ G.comp (CategoryTheory.shiftFunctor C 1)),
+                                  (∀ (F : C),
+                                      CategoryTheory.Pretriangulated.Triangle.mk (ev.app F) (ι.app F) (δ.app F) ∈
+                                        CategoryTheory.Pretriangulated.distinguishedTriangles) →
+                                    T.IsEquivalence
+RelativeFM.Triang.instBicategory : CategoryTheory.Bicategory RelativeFM.Triang.TriangCat
+@RelativeFM.Triang.isAdjunctionInTriang_iff : ∀ {X Y : RelativeFM.Triang.TriangCat} (f : X ⟶ Y) (g : Y ⟶ X)
+  (adj : f.F ⊣ g.F), RelativeFM.Triang.IsAdjunctionInTriang f g adj ↔ adj.CommShift ℤ
+@RelativeFM.Bicategorical.unitsComparisonIso_spec : ∀ {B : Type u_3} [inst : CategoryTheory.Bicategory B] {a b : B}
+  {f : a ⟶ b} {g : b ⟶ a} (adj adj' : CategoryTheory.Bicategory.Adjunction f g),
+  CategoryTheory.IsIso (RelativeFM.Bicategorical.unitsComparison adj adj') ∧
+    adj'.unit =
+        CategoryTheory.CategoryStruct.comp adj.unit
+          (CategoryTheory.Bicategory.whiskerLeft f (RelativeFM.Bicategorical.unitsComparisonIso adj adj').hom) ∧
+      adj'.counit =
+          CategoryTheory.CategoryStruct.comp
+            (CategoryTheory.Bicategory.whiskerRight (RelativeFM.Bicategorical.unitsComparisonIso adj adj').inv f)
+            adj.counit ∧
+        ∀ (γ : g ≅ g),
+          (adj'.unit = CategoryTheory.CategoryStruct.comp adj.unit (CategoryTheory.Bicategory.whiskerLeft f γ.hom) ↔
+              γ.hom = RelativeFM.Bicategorical.unitsComparison adj adj') ∧
+            (adj'.counit =
+                CategoryTheory.CategoryStruct.comp (CategoryTheory.Bicategory.whiskerRight γ.inv f) adj.counit ↔
+              γ.hom = RelativeFM.Bicategorical.unitsComparison adj adj')
+@RelativeFM.Triang.twist_and_unitsComparisonIso_spec : ∀ {X Y : RelativeFM.Triang.TriangCat} {f : X ⟶ Y} {g : Y ⟶ X}
+  (adj adj' : CategoryTheory.Bicategory.Adjunction f g),
+  (∀ (β : g ≅ g),
+      (RelativeFM.Bicategorical.twist adj β).unit =
+          CategoryTheory.CategoryStruct.comp adj.unit (CategoryTheory.Bicategory.whiskerLeft f β.hom) ∧
+        (RelativeFM.Bicategorical.twist adj β).counit =
+          CategoryTheory.CategoryStruct.comp (CategoryTheory.Bicategory.whiskerRight β.inv f) adj.counit) ∧
+    CategoryTheory.IsIso (RelativeFM.Bicategorical.unitsComparison adj adj') ∧
+      adj'.unit =
+          CategoryTheory.CategoryStruct.comp adj.unit
+            (CategoryTheory.Bicategory.whiskerLeft f (RelativeFM.Bicategorical.unitsComparisonIso adj adj').hom) ∧
+        adj'.counit =
+            CategoryTheory.CategoryStruct.comp
+              (CategoryTheory.Bicategory.whiskerRight (RelativeFM.Bicategorical.unitsComparisonIso adj adj').inv f)
+              adj.counit ∧
+          ∀ (γ : g ≅ g),
+            (adj'.unit = CategoryTheory.CategoryStruct.comp adj.unit (CategoryTheory.Bicategory.whiskerLeft f γ.hom) ↔
+                γ.hom = RelativeFM.Bicategorical.unitsComparison adj adj') ∧
+              (adj'.counit =
+                  CategoryTheory.CategoryStruct.comp (CategoryTheory.Bicategory.whiskerRight γ.inv f) adj.counit ↔
+                γ.hom = RelativeFM.Bicategorical.unitsComparison adj adj')
+@RelativeFM.Bicategorical.mateEquiv_eq_tfae : ∀ {B : Type u_3} [inst : CategoryTheory.Bicategory B] {c d e f : B}
+  {g : c ⟶ e} {h : d ⟶ f} {l₁ : c ⟶ d} {r₁ : d ⟶ c} {l₂ : e ⟶ f} {r₂ : f ⟶ e}
+  (adj₁ : CategoryTheory.Bicategory.Adjunction l₁ r₁) (adj₂ : CategoryTheory.Bicategory.Adjunction l₂ r₂)
+  (α : CategoryTheory.CategoryStruct.comp g l₂ ⟶ CategoryTheory.CategoryStruct.comp l₁ h)
+  (β : CategoryTheory.CategoryStruct.comp r₁ g ⟶ CategoryTheory.CategoryStruct.comp h r₂),
+  [(CategoryTheory.Bicategory.mateEquiv adj₁ adj₂) α = β, RelativeFM.Bicategorical.CounitSquare adj₁ adj₂ α β,
+      RelativeFM.Bicategorical.UnitSquare adj₁ adj₂ α β].TFAE
+@RelativeFM.Bicategorical.adjunction_isEquivalence_tfae : ∀ {B : Type u_3} [inst : CategoryTheory.Bicategory B]
+  {a b : B} {f : a ⟶ b} {g : b ⟶ a} (adj : CategoryTheory.Bicategory.Adjunction f g),
+  [RelativeFM.Bicategorical.IsEquivalence f, RelativeFM.Bicategorical.IsEquivalence g,
+      RelativeFM.Bicategorical.RepresentablyFullyFaithful f ∧ RelativeFM.Bicategorical.RepresentablyFullyFaithful g,
+      CategoryTheory.IsIso adj.unit ∧ CategoryTheory.IsIso adj.counit].TFAE
+@RelativeFM.Triang.adjunction_isEquivalence_tfae : ∀ {X Y : RelativeFM.Triang.TriangCat} {f : X ⟶ Y} {g : Y ⟶ X}
+  (adj : CategoryTheory.Bicategory.Adjunction f g),
+  [RelativeFM.Bicategorical.IsEquivalence f, RelativeFM.Bicategorical.IsEquivalence g,
+      RelativeFM.Bicategorical.RepresentablyFullyFaithful f ∧ RelativeFM.Bicategorical.RepresentablyFullyFaithful g,
+      CategoryTheory.IsIso adj.unit ∧ CategoryTheory.IsIso adj.counit].TFAE
+@RelativeFM.Bicategorical.homEquiv₂_homEquiv₁_eq_homEquiv₁_homEquiv₂ : ∀ {B : Type u_3}
+  [inst : CategoryTheory.Bicategory B] {c d e f : B} {g : c ⟶ e} {h : d ⟶ f} {l₁ : c ⟶ d} {r₁ : d ⟶ c} {l₂ : e ⟶ f}
+  {r₂ : f ⟶ e} (adj₁ : CategoryTheory.Bicategory.Adjunction l₁ r₁) (adj₂ : CategoryTheory.Bicategory.Adjunction l₂ r₂)
+  (α : CategoryTheory.CategoryStruct.comp g l₂ ⟶ CategoryTheory.CategoryStruct.comp l₁ h),
+  adj₂.homEquiv₂
+      (CategoryTheory.CategoryStruct.comp (CategoryTheory.Bicategory.associator r₁ g l₂).hom (adj₁.homEquiv₁ α)) =
+    adj₁.homEquiv₁
+      (CategoryTheory.CategoryStruct.comp (adj₂.homEquiv₂ α) (CategoryTheory.Bicategory.associator l₁ h r₂).hom)
+@RelativeFM.Bicategorical.isIso_mateEquiv_iff_of_isEquivalence : ∀ {B : Type u_3} [inst : CategoryTheory.Bicategory B]
+  {c d e f : B} {g : c ⟶ e} {h : d ⟶ f} {l₁ : c ⟶ d} {r₁ : d ⟶ c} {l₂ : e ⟶ f} {r₂ : f ⟶ e}
+  (adj₁ : CategoryTheory.Bicategory.Adjunction l₁ r₁) (adj₂ : CategoryTheory.Bicategory.Adjunction l₂ r₂)
+  (α : CategoryTheory.CategoryStruct.comp g l₂ ⟶ CategoryTheory.CategoryStruct.comp l₁ h),
+  RelativeFM.Bicategorical.IsEquivalence g →
+    RelativeFM.Bicategorical.IsEquivalence h →
+      (CategoryTheory.IsIso ((CategoryTheory.Bicategory.mateEquiv adj₁ adj₂) α) ↔ CategoryTheory.IsIso α)
+@RelativeFM.existsUnique_unitTransnatural : ∀ {C : Type u_3} {D : Type u_4}
+  [inst : CategoryTheory.Category.{u_1, u_3} C] [inst_1 : CategoryTheory.Category.{u_2, u_4} D]
+  [inst_2 : CategoryTheory.HasShift C ℤ] [inst_3 : CategoryTheory.HasShift D ℤ] {F : CategoryTheory.Functor C D}
+  {G : CategoryTheory.Functor D C} (adj : F ⊣ G) [inst_4 : F.CommShift ℤ],
+  ∃! ζ, RelativeFM.Trans.UnitTransnatural adj (CategoryTheory.Functor.commShiftIso F 1) ζ
+'RelativeFM.PrincipalNeemanM1.satisfiesPaperWA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.IdealNeemanM1.satisfiesPaperWA_idealSupported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.AffineSupportedSchemeBaseM1.neemanSupported_of_qc_closedComplement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.AffineSupportedSchemeBaseM1.neemanSupportedWeakApproximability_of_isAffine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.NeemanAffineSupport.satisfiesPaperWA_of_fg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SphericalTwist.isEquivalence_twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.Triang.instBicategory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.Triang.isAdjunctionInTriang_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.Bicategorical.unitsComparisonIso_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.Triang.twist_and_unitsComparisonIso_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.Bicategorical.mateEquiv_eq_tfae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.Bicategorical.adjunction_isEquivalence_tfae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.Triang.adjunction_isEquivalence_tfae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.Bicategorical.homEquiv₂_homEquiv₁_eq_homEquiv₁_homEquiv₂' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.Bicategorical.isIso_mateEquiv_iff_of_isEquivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.existsUnique_unitTransnatural' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,301 @@
+# AxiomMath modules the `Spaces` library may import (definitions only).
+# Their import closure is ~6 750 AxiomMath modules and excludes the memory-heavy
+# StacksFrontier.RingTheory.MilnorPatching.Relative.  To import another AxiomMath
+# module in Spaces, check its closure first:
+#   python3 -I scripts/axiommath/closure.py <AxiomMath checkout> <Module>
+# and keep Spaces' total closure small and free of MilnorPatching.Relative;
+# otherwise state the result as a tagged input and discharge it in SpacesVerified.
+StacksFrontier.AlgebraicGeometry.Spaces.Category
+StacksFrontier.AlgebraicGeometry.Spaces.Limits
+StacksFrontier.AlgebraicGeometry.Spaces.Morphisms
+StacksFrontier.AlgebraicGeometry.Spaces.Separated
+StacksFrontier.AlgebraicGeometry.Spaces.UniversallyClosed
+StacksFrontier.AlgebraicGeometry.Spaces.Flat
+StacksFrontier.AlgebraicGeometry.Spaces.FinitePresentation
+StacksFrontier.AlgebraicGeometry.Spaces.FiniteType
+StacksFrontier.AlgebraicGeometry.Spaces.Points
+StacksFrontier.AlgebraicGeometry.Spaces.PointsTopology
+StacksFrontier.AlgebraicGeometry.Spaces.Morphisms.Affine
+StacksFrontier.AlgebraicGeometry.Spaces.Morphisms.PseudoCoherent.Perfect
+StacksFrontier.AlgebraicGeometry.Spaces.NoetherianSpaces
+StacksFrontier.AlgebraicGeometry.Spaces.QuasicoherentDerivedCategory
+StacksFrontier.AlgebraicGeometry.Spaces.SmallEtaleDerivedModulePullback
+StacksFrontier.AlgebraicGeometry.Spaces.DerivedPushforwardHigherDirectImages
+StacksFrontier.AlgebraicGeometry.Spaces.SmallEtaleDerivedTensor
+StacksFrontier.AlgebraicGeometry.Spaces.Perfect.LimitPerfectObjects
+StacksFrontier.AlgebraicGeometry.Spaces.DerivedSupport
+# Categorical Stacks results for Spaces/Stacks (wave6/stacks-categorical): 07LS (compact
+# objects), 09SJ (weak generators), 09SN, 09SR.  These four add 10 modules to the closure
+# (68 modules on their own) and are free of MilnorPatching.Relative.
+StacksFrontier.CategoryTheory.Triangulated.Generators
+StacksFrontier.CategoryTheory.Triangulated.CompactObjects.ThickSubcategory
+StacksFrontier.CategoryTheory.Triangulated.CompactObjects.CellStructure
+StacksFrontier.CategoryTheory.Triangulated.CompactObjects.CompactGenerators
+# The affine base case of LP26 Corollary 1.2 (wave7/spaces-affine-base): the associated-module
+# functor on a represented affine space (03DU (4), the site equivalence, its transport of
+# modules), the points of a represented space (03BX), and the cohomology of `F.mapDerivedCategory`.
+# Together 54 modules beyond the list above, free of MilnorPatching.Relative.
+StacksFrontier.AlgebraicGeometry.Spaces.RepresentedModuleComparison
+StacksFrontier.AlgebraicGeometry.Spaces.PointsRepresented
+StacksFrontier.Algebra.Category.ModuleCat.Sheaf.SiteEquivalenceTransport
+StacksFrontier.Algebra.Homology.DerivedCategory.MapDerivedCategoryHomology
+
+# LP26 §5 recollement (wave8/lp26-recollement): pullback along étale maps, elementary
+# distinguished squares.  Together 157 modules, free of MilnorPatching.Relative.
+StacksFrontier.AlgebraicGeometry.Spaces.SmallEtaleDerivedModulePullbackEtale
+StacksFrontier.AlgebraicGeometry.Spaces.Perfect.ElementaryDistinguishedSquare
+
+# The supported Stacks 0GFI (wave9/supported-0gfi): elementary distinguished squares and their
+# spaces, extension by zero, support under étale restriction, the induction principle 08GP,
+# quasi-compactness facts, global-section linearity.  Together 2 130 modules beyond the list above (total closure 4 379),
+# free of MilnorPatching.Relative.  The Koszul objects and unit-locus sieves (KoszulDetection,
+# UnitLocus: closure contains MilnorPatching.Relative) are written out in
+# Spaces/Supported/DetectingInputs.lean instead.
+StacksFrontier.AlgebraicGeometry.Spaces.Perfect.MayerVietoris
+StacksFrontier.AlgebraicGeometry.Spaces.EtaleModuleExtensionByZero
+StacksFrontier.AlgebraicGeometry.Spaces.QuasicoherentDerivedEtalePullback
+StacksFrontier.AlgebraicGeometry.Spaces.DerivedSupportEtaleRestriction
+StacksFrontier.AlgebraicGeometry.Spaces.CompactGeneration.SquareLocality
+StacksFrontier.AlgebraicGeometry.Spaces.Perfect.PushforwardOfSupportedPerfect
+StacksFrontier.AlgebraicGeometry.Spaces.Perfect.SupportedOnComplement
+StacksFrontier.AlgebraicGeometry.Spaces.Perfect.InductionPrinciple.QcqsInduction
+StacksFrontier.AlgebraicGeometry.Spaces.QuasiCompactSupport
+StacksFrontier.AlgebraicGeometry.Spaces.SpectralPoints
+StacksFrontier.AlgebraicGeometry.Spaces.QuasiCompactQuasiSeparatedOverAffine
+StacksFrontier.AlgebraicGeometry.Spaces.Morphisms.QuasiCompact
+StacksFrontier.AlgebraicGeometry.Spaces.Affine
+StacksFrontier.AlgebraicGeometry.Spaces.ElementaryDistinguishedSquareSubmodules
+StacksFrontier.AlgebraicGeometry.Duality.KoszulTruncatedOrthogonality
+StacksFrontier.AlgebraicGeometry.Duality.KoszulOrthogonality.Abstract
+StacksFrontier.CategoryTheory.Sites.Cohomology.Modules.GlobalSectionLinear
+StacksFrontier.RingTheory.Dualizing.MapDerivedCategory
+
+# GL26 §2.2 internal Hom (wave10/gl26-internal-hom): the derived internal Hom `R𝓗om` on `D(𝒪_X)`
+# with Stacks 08J8 and the perfect-object facts of 08JJ, the map of Stacks 08I3/08JF
+# `Lf^*R𝓗om(K, L) ⟶ R𝓗om(Lf^*K, Lf^*L)`, and the associator of `⊗^L`.  Together 310 modules
+# beyond the list above (total closure 4 689), free of MilnorPatching.Relative.
+StacksFrontier.AlgebraicGeometry.Spaces.SmallEtaleDerivedSheafHom
+StacksFrontier.AlgebraicGeometry.Spaces.Perfect.SmallEtaleDerivedPullbackSheafHomMap
+StacksFrontier.CategoryTheory.Sites.Cohomology.DerivedTensor.AssociativityGeneral
+
+# GL26 Lemmas 2.25 and 2.26 (wave11/gl26-kernels): quasi-coherence of the structure sheaf
+# (03DL(6)), quasi-separatedness of monomorphisms, and four modules already in the closure
+# (base change of quasi-compact, quasi-separated, flat morphisms; closed immersions are
+# quasi-compact, 04CG).  Together 3 modules beyond the list above (total closure 4 692), free of
+# MilnorPatching.Relative.
+StacksFrontier.AlgebraicGeometry.Spaces.QuasicoherentStructureSheaf
+StacksFrontier.AlgebraicGeometry.Stacks.QuasiSeparatedDiagonal
+StacksFrontier.AlgebraicGeometry.Spaces.SeparatedTfae
+StacksFrontier.AlgebraicGeometry.Spaces.QuasiSeparatedCriteria
+StacksFrontier.AlgebraicGeometry.Spaces.ClosedImmersionQC
+StacksFrontier.AlgebraicGeometry.Descent.EtaleLocal.FlatLocalAtSource
+# GL26 Lemma 5.4 (wave11/gl26-box-generation): `Lf^*𝒪_Y ≅ 𝒪_X` (`derivedPullbackUnitIsoGeneral`).
+# Already in the closure of the list above (adds 0 modules).
+StacksFrontier.CategoryTheory.Sites.Cohomology.DerivedPullback.DerivedPullbackStructureSheaf
+# GL26 Lemma 2.10 natural in `K` and `M` (wave11/gl26-pullback-hom): the naturality of the
+# canonical map to the double dual (`RingedSite.derivedBidual_naturality`, used for
+# `K^∨∨ ≅ K`).  1 module beyond the list above (total closure 4 693), free of
+# MilnorPatching.Relative.
+StacksFrontier.CategoryTheory.Sites.Cohomology.InternalHom.DerivedBidualNaturality
+# GL26 §3 pointwise perfectness (wave12/gl26-points-perfectness): Stacks 09TF (a morphism from the
+# spectrum of a field to a quasi-separated space is affine), affine morphisms are quasi-compact
+# and separated, `Lf^*` is right t-exact.  Together 61 modules beyond the list above (total
+# closure 4 754), free of MilnorPatching.Relative.
+StacksFrontier.AlgebraicGeometry.Spaces.Morphisms.AffineArtinian
+StacksFrontier.AlgebraicGeometry.Spaces.Limits.DescendingFiniteTypeLimitImage
+StacksFrontier.AlgebraicGeometry.Spaces.DescendingProperties.Separated
+StacksFrontier.AlgebraicGeometry.Spaces.SmallEtaleDerivedModulePullbackBounded
+# GL26 §4 (wave12/gl26-relative-perfect): "separated ⇒ quasi-separated" in the absolute sense
+# (`isAbsolutelyQuasiSeparated_of_isAbsolutelySeparated`).  Already in the closure of the list
+# above (adds 0 modules).
+StacksFrontier.AlgebraicGeometry.Spaces.SeparatedVariants
+
+# wave13/gl26-properness-perfect: HasProperSupport (08GK input), IsCoherent (08IK input)
+StacksFrontier.AlgebraicGeometry.Spaces.Properness.ProperSupport
+StacksFrontier.AlgebraicGeometry.Spaces.CoherentModules
+# GL26 §6, second half (wave13/gl26-dbcoh-preservation): Tor independence (Stacks 08IP,
+# `TorIndependent`; 1 module), supports proper over a base (Stacks 0CZD, `IsProperOver`,
+# `HasProperSupport`; 18 modules), the class `IsCoherent` (Stacks 07UA) and stability of
+# properness under base change (Stacks 04WP), the last two already in the closure.  Together 19
+# modules beyond the list above (total closure 4 773), free of MilnorPatching.Relative.
+StacksFrontier.AlgebraicGeometry.Spaces.TorIndependence
+StacksFrontier.AlgebraicGeometry.Spaces.ProperBaseChange
+# GL26 Lemmas 2.8, 2.9 (independence of the representative) and 2.19 (wave13/gl26-prelim-points):
+# decent spaces (03I8); the lower-shriek extension to `Spec ℤ` preserves algebraic spaces (03I4 (3))
+# and reflects properties of representable morphisms; the structure morphism to `Spec ℤ`; Stacks
+# 03WM (1) ⟺ (2) and 01SO for quasi-affine morphisms; a quasi-compact diagonal is quasi-affine
+# (02X3); `holdsOnEveryEtaleChart_yoneda_map` (flatness of a morphism of field spectra).  Together
+# 1 module beyond the list above (`QuasiCompactDiagonalQuasiAffine`; total closure 4 755), free of
+# MilnorPatching.Relative.
+StacksFrontier.AlgebraicGeometry.Spaces.Decent
+StacksFrontier.AlgebraicGeometry.Spaces.PointsAndCoverings.ChangeOfBaseScheme
+StacksFrontier.CategoryTheory.Sites.Localization.RelocalizeRepresentable
+StacksFrontier.AlgebraicGeometry.Spaces.EtaleChartSmallerBase
+StacksFrontier.AlgebraicGeometry.Spaces.QuasiAffineRepresentable
+StacksFrontier.AlgebraicGeometry.Morphisms.Affine.QuasiAffineStability
+StacksFrontier.AlgebraicGeometry.Spaces.QuasiCompactDiagonalQuasiAffine
+StacksFrontier.AlgebraicGeometry.Descent.EtaleLocal.Cancellation
+# GL26 Lemma 5.14 (wave14/gl26-section5-rest): an open immersion is étale, an étale morphism is
+# flat (`isEtale_of_isOpenImmersion`, `isFlat_of_isEtale`).  Already in the closure of the list
+# above (adds 0 modules).
+StacksFrontier.AlgebraicGeometry.Spaces.EtaleChartBaseChange
+StacksFrontier.AlgebraicGeometry.Spaces.SmoothAtlas
+# GL26 Proposition 5.6 (wave14/gl26-section5-rest): perfect objects of `D(𝒪_X)` are stable under
+# shifts and extensions (`isPerfect_shift_general`, `isPerfect_obj₂_of_distinguished_general`,
+# Stacks 08G9).  4 modules beyond the list above (total closure 4 778), free of
+# MilnorPatching.Relative.
+StacksFrontier.CategoryTheory.Sites.Cohomology.Perfect.DistinguishedTrianglesGeneral
+# GL26 §7.2, Lemmas 7.19–7.21 (wave13/gl26-mates-geometry): the definition of Tor independence of
+# algebraic spaces (Stacks 08IP, `Space.TorIndependent`), in which the tagged inputs 08IR, "flat ⟹
+# Tor independent" and the pasting of Tor independence are stated.  1 module beyond the list above
+# (total closure 4 755), free of MilnorPatching.Relative.
+# GL26 Lemma 2.9, algebraic part (wave14/gl26-points-nakayama): derived tensor products on a
+# K-flat model (Stacks 064K, 06Y4), Koszul objects (`iteratedSmulCone`), flat derived base change
+# and its cohomology (`flatDerivedHomologyIso`).  18 modules beyond the list above (total closure
+# 4 796), free of MilnorPatching.Relative.
+StacksFrontier.Homology.Tor.DerivedTensorComparisonLeft
+StacksFrontier.Algebra.Homology.PseudoCoherentLocalVanishing
+StacksFrontier.Homology.Tor.DerivedExtensionLocalizationComp
+# GL26 Lemma 7.20 (1) ⟹ (3), Tor side (wave14/gl26-lemma720-converse): Stacks 0FXV
+# (`AlgebraicGeometry.torIndependent_tfae`) and 08IQ (4) ⟹ (1)
+# (`Space.torIndependent_of_torIndependent_scheme_diagram`).  74 modules beyond the list above
+# (total closure 4 870), free of MilnorPatching.Relative.
+StacksFrontier.AlgebraicGeometry.Perfect.TorIndependence
+StacksFrontier.AlgebraicGeometry.Spaces.TorIndependenceSchemeComparison
+# GL26 Lemma 2.13, monoidal (wave14/gl26-mates-spaces): an associative cotensorator with
+# `F 𝟙 ≅ 𝟙` is oplax monoidal (`CategoryTheory.OplaxOfAssoc`, Mathlib imports only), used to make
+# `Lf^*` a monoidal functor.  1 module beyond the list above, free of MilnorPatching.Relative.
+StacksFrontier.CategoryTheory.Monoidal.OplaxOfAssociativity
+# GL26 Proposition 5.12 (wave14/gl26-prop512): AxiomMath's dévissage for natural transformations
+# of triangulated coproduct-preserving functors out of a locally small compactly generated
+# category (Stacks 09SN), and the LocallySmall instances of D_qc.  +115 modules (closure 4 986),
+# free of MilnorPatching.Relative.
+StacksFrontier.Homology.Devissage.CompactGeneratedNatTransLocallySmall
+StacksFrontier.Homology.DerivedCategory.LocallySmall
+# Perfect objects are dualizable; GL26 Prop 5.12 (I) (wave14/perfect-dualizable): the categorical
+# lemmas of Stacks 0FPV (an invertible tensor-Hom diagonal gives a left dual), 0ATN (the strength
+# `K ⊗ H(L) ⟶ H(K ⊗ L)` is invertible for dualizable `K`) and 0A9T (the comparison
+# `F K ⊗ a L ⟶ a (K ⊗ L)` is invertible for dualizable `K`).  Mathlib imports only; 6 modules
+# beyond the list above, free of MilnorPatching.Relative.
+StacksFrontier.CategoryTheory.Monoidal.ExactPairingOfTensorHomDiagonal
+StacksFrontier.CategoryTheory.Monoidal.InternalHomStrengthTensorDual
+StacksFrontier.CategoryTheory.Monoidal.ProjectionFormulaDualizable
+# GL26 Theorem 5.18 (`Spaces/QuasiPerfectRest/Theorem518.lean`): the structure sheaf in degree zero
+# is a perfect object of `D(𝒪)` on a ringed site (Stacks 08G5; `isPerfect_derivedStructureSheaf`),
+# needed to apply Lemma 5.10 at `P = 𝒪_X`.  19 modules beyond the list above, free of
+# MilnorPatching.Relative.
+StacksFrontier.CategoryTheory.Sites.Cohomology.Perfect.StructureSheafPerfect
+StacksFrontier.AlgebraicGeometry.Spaces.NoetherianPoints
+# GL26 Lemma 8.5 (wave14/gl26-section8): `𝒪_X` is coherent on a Noetherian algebraic space
+# (`isCoherent_structureSheaf`, Stacks 07UB).  1 module beyond the list above, free of
+# MilnorPatching.Relative.
+StacksFrontier.AlgebraicGeometry.Spaces.CoherentStructureSheaf
+# GL26 Proposition 9.3 (wave14/gl26-lemma92): a proper morphism into a Noetherian space is of
+# finite presentation (Stacks 06G4, `isFinitePresentation_of_isFiniteType`).  2 modules beyond the
+# list above, free of MilnorPatching.Relative.
+StacksFrontier.AlgebraicGeometry.Spaces.Morphisms.FinitePresentation
+# GL26 §11 (wave14/gl26-section11): Gorenstein morphisms of algebraic spaces (Stacks 0E14), the
+# genus of a curve over a field (Stacks 0BY7), and Stacks 0CTQ (Tor independence after a flat base
+# change, used directly for Proposition 11.4).  76 modules beyond the list above (total closure
+# 5 090), free of MilnorPatching.Relative.
+StacksFrontier.AlgebraicGeometry.Spaces.Morphisms.Gorenstein.Defs
+StacksFrontier.AlgebraicGeometry.Curves.GenusCurve.Basic
+StacksFrontier.AlgebraicGeometry.Spaces.TorIndependenceFlatBaseChange
+# wave14/gl26-section12 (Spaces/Openness/ConeSupport.lean, GL26 Theorem 12.3): the support of a
+# finite type module on an algebraic space is closed (`isClosed_supportOfSheaf_of_isFiniteTypeOnSite`,
+# Stacks 07TZ).  1 module beyond the list above, free of MilnorPatching.Relative.
+StacksFrontier.AlgebraicGeometry.Spaces.SupportClosedFiniteType
+# wave14/gl26-section11 (Spaces/Elliptic/Coherence.lean, proof of GL26 Theorem 1.7): pseudo-coherent
+# objects are closed under shifts and cones (`RingedSite.isPseudoCoherentObject_shift`,
+# `RingedSite.isPseudoCoherent_of_distinguished_general`, Stacks 08FV) and perfect objects are
+# pseudo-coherent (`RingedSite.isPseudoCoherent_of_isPerfect_general`, Stacks 08G8).  20 modules
+# beyond the list above (total closure 5 113), free of MilnorPatching.Relative.
+StacksFrontier.CategoryTheory.Sites.Cohomology.PseudoCoherent.TriangulatedSubcategory
+StacksFrontier.CategoryTheory.Sites.Cohomology.Perfect.PseudoCoherenceAndTorAmplitudeGeneral
+# wave14/gl26-lemma92 (Spaces/BaseChangeAdjoints/MonoidalMate.lean): AxiomMath's
+# NatTrans.isMonoidal_of_η_of_δ.  Mathlib imports only.
+StacksFrontier.CategoryTheory.Monoidal.ConjugateMonoidal
+# wave14/gl26-section11 (Spaces/Elliptic/FibreField.lean, FibreScheme.lean; proof of GL26
+# Theorem 1.7): extension of the ground field of a proper curve (dimension, genus, global
+# sections: Stacks 0BY9), global sections of a proper geometrically reduced and connected scheme
+# (Stacks 0BUG), Gorenstein local rings after a field extension (Stacks 0C03), properness of
+# represented morphisms (`presheaf_isProper_iff`).  446 modules beyond the list above (total
+# closure 5 559), free of MilnorPatching.Relative.
+StacksFrontier.AlgebraicGeometry.Curves.GenusCurve.BaseChange
+StacksFrontier.AlgebraicGeometry.ProperSectionsGeom.ReducedConnected
+StacksFrontier.AlgebraicGeometry.Duality.GorensteinSchemes.FieldExtension
+StacksFrontier.AlgebraicGeometry.Spaces.FiniteAffineProper
+# wave14/gl26-section11 (Spaces/Elliptic/ExtUnit.lean, proof of GL26 Theorem 1.7):
+# Hom(𝒪_X, F[n]) = Hⁿ(X, F) on the small étale site (global sections read in abelian groups,
+# `globalSectionsAb`; Ext out of a corepresenting object computes right derived functors).
+# 8 modules beyond the list above (total closure 5 567), free of MilnorPatching.Relative.
+StacksFrontier.AlgebraicGeometry.Spaces.ModulePushforwardGlobalSections
+StacksFrontier.AlgebraicGeometry.Spaces.ModuleHigherPushforwardEtaleBaseChange
+StacksFrontier.CategoryTheory.Sites.GlobalSections.ModuleCohomologyComparisonDef
+StacksFrontier.CategoryTheory.Sites.Cohomology.Modules.GlobalSectionsCorepresentable
+# wave14/gl26-section11 (Spaces/Elliptic/FibreGorenstein.lean, proof of GL26 Theorem 1.7): the
+# Gorenstein locus of a flat morphism locally of finite presentation commutes with arbitrary
+# base change (Stacks 0E19, `isGorensteinAt_pullback_locus`), its invariance and étale-chart
+# reading, and Gorenstein schemes over a field (Stacks 0C04, 0C05).  1 002 modules beyond the
+# list above (total closure 6 569), free of MilnorPatching.Relative.
+StacksFrontier.AlgebraicGeometry.Spaces.Morphisms.Gorenstein.Locus
+StacksFrontier.AlgebraicGeometry.Spaces.Morphisms.Gorenstein.EtaleCharts
+StacksFrontier.AlgebraicGeometry.Spaces.Morphisms.Gorenstein.Invariance
+StacksFrontier.AlgebraicGeometry.Spaces.SurjectiveOnPoints
+StacksFrontier.AlgebraicGeometry.Duality.GorensteinMorphisms.OverAField
+StacksFrontier.AlgebraicGeometry.Variety.Defs.Fibre
+# wave14/gl26-section11 (Spaces/Elliptic/RepresentativeExtension.lean): Spec of an algebraic
+# closure lies in the site (`BigFppfSite.contains_spec_algebraicClosure`).  1 module beyond the
+# list above (total closure 6 570), free of MilnorPatching.Relative.
+StacksFrontier.AlgebraicGeometry.Spaces.PrimeResidueFieldSite
+# GL26 Lemma 2.19 (wave14/gl26-section2-rest): Stacks 03WN, a composite of quasi-affine morphisms
+# is quasi-affine (`IsQuasiAffineHom.comp`, discharging `Conservative.QuasiAffineCompInput`).
+# 1 module beyond the list above (total closure 5 568), free of MilnorPatching.Relative.
+StacksFrontier.AlgebraicGeometry.Spaces.QuasiAffineComposition
+# wave14/gl26-section11 (Spaces/Elliptic/FibreGlobalFunctions.lean, proof of GL26 Theorem 1.7):
+# the global functions of a represented space are those of the scheme
+# (`globalFunctionsYonedaRingEquiv`).  141 modules beyond the list above (total closure 6 713),
+# free of MilnorPatching.Relative.
+StacksFrontier.AlgebraicGeometry.Spaces.SpacesEtaleChartGlobalFunctions
+# wave14/gl26-section11 (Spaces/Elliptic/IdealSheaf.lean, B1' of GL26 Theorem 1.7): for a closed
+# immersion of spaces, g_* is exact (08KS), g^# is surjective (03MB), Rg_* of an exact g_* is
+# degreewise, and g^*O ≅ O (`isIso_pullbackUnitStructureMap`).  43 modules beyond the list above
+# (total closure 6 764), free of MilnorPatching.Relative.
+StacksFrontier.AlgebraicGeometry.Spaces.ClosedImmersionStructureSharpInverseImage
+StacksFrontier.AlgebraicGeometry.Spaces.ClosedImmersionModulePushforwardRightExact
+StacksFrontier.Algebra.Category.ModuleCat.Sheaf.RingedToposPullbackUnitValue
+StacksFrontier.Algebra.Homology.DerivedCategory.RightDerivedOfExactFunctor
+# AxiomMath's base change map of Stacks 07A7 (`smallEtaleDerivedModuleBaseChangeMap`,
+# `smallEtaleDerivedBaseChangeSquare`), for Spaces/BaseChange/ThetaSquare.lean.  Already in the
+# closure (1 880 modules on its own); adds no module to it.
+StacksFrontier.AlgebraicGeometry.Spaces.SmallEtaleDerivedModuleAdjunction
+StacksFrontier.AlgebraicGeometry.Descent.LocalProperties.Noetherian
+StacksFrontier.AlgebraicGeometry.Spaces.AffineHomTfae
+StacksFrontier.AlgebraicGeometry.Spaces.ClopenPointSetDecomposition
+StacksFrontier.AlgebraicGeometry.Spaces.ClosedImmersionPoints
+StacksFrontier.AlgebraicGeometry.Spaces.DiagonalProper
+StacksFrontier.AlgebraicGeometry.Spaces.EtaleModulePullbackRestriction
+StacksFrontier.AlgebraicGeometry.Spaces.EtaleMorphisms
+StacksFrontier.AlgebraicGeometry.Spaces.EtaleSupportInvariance
+StacksFrontier.AlgebraicGeometry.Spaces.FlatFieldCover
+StacksFrontier.AlgebraicGeometry.Spaces.ImmersionBaseChange
+StacksFrontier.AlgebraicGeometry.Spaces.Morphisms.ClosedImmersions
+StacksFrontier.AlgebraicGeometry.Spaces.Morphisms.PseudoCoherent.DerivedPullbackCompositionCanonical
+StacksFrontier.AlgebraicGeometry.Spaces.Morphisms.PseudoCoherent.DerivedPullbackTriangulated
+StacksFrontier.AlgebraicGeometry.Spaces.OpenSubspaceCorrespondence
+StacksFrontier.AlgebraicGeometry.Spaces.PointsAndCoverings.EtaleLocalProperty
+StacksFrontier.AlgebraicGeometry.Spaces.PointsMono
+StacksFrontier.AlgebraicGeometry.Spaces.SchemeAsSpace
+StacksFrontier.AlgebraicGeometry.Spaces.SmallEtaleChartEquivalenceClosure
+StacksFrontier.AlgebraicGeometry.Spaces.SmallEtaleDerivedPullbackLocallyFree
+StacksFrontier.AlgebraicGeometry.Spaces.UnramifiedDiagonal
+StacksFrontier.CategoryTheory.Adjunction.PullbackInternalHomPushforward
+StacksFrontier.CategoryTheory.Monoidal.InternalHomOfDualizable
+StacksFrontier.CategoryTheory.Monoidal.Rigid
+StacksFrontier.CategoryTheory.Shift.DetectingCommShift
+StacksFrontier.CategoryTheory.Sites.Cohomology.Modules.CohomologyOfModules
+StacksFrontier.CategoryTheory.Sites.Cohomology.PseudoCoherent.DistinguishedTriangles
+StacksFrontier.CategoryTheory.Sites.Cohomology.PseudoCoherent.Summands
+StacksFrontier.Homology.Tor.DerivedExtensionScalars
+StacksFrontier.Homology.Tor.DerivedExtensionScalarsTotalComp
+StacksFrontier.Topology.Sheaves.Cohomology.ModuleComparison.SectionsOverAnOpen

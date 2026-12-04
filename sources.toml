@@ -1,0 +1,131 @@
+# Registry of the sources formalized in this repository (CLAUDE.md, principle 7, "Tags").
+#
+# One table per source.  The key of the table is the first argument of the attribute
+# `@[paper KEY "label"]` (FourierMukai/Tags/Attribute.lean); the tag of a result is `KEY:label`.
+#
+#   authors   list of names
+#   title     title of the source
+#   arxiv     arXiv identifier, "" if there is none
+#   doi       DOI, "" if there is none
+#   zbmath    Zbl number (`0334.18004`), or the zbMATH document number (`7983480`) when the
+#             bibliography records no Zbl number; "" if there is none
+#   version   the version that is formalized
+#   tex       path of its TeX source under manuscripts/ (omit when it is not in the repository:
+#             the results of such a source are tagged by number, `@[paper ST01 "2.10"]`)
+#
+# `scripts/tags.py` reads this file.  The identifiers are those of the bibliographies in
+# manuscripts/*/mainbib.bib; an empty string is a value that is not recorded there.
+
+[GL26]
+authors = ["Elías Guisado Villalgordo", "Pat Lank"]
+title = "Relative Fourier–Mukai theory for algebraic spaces"
+arxiv = "2609.01298"
+doi = ""
+zbmath = ""
+version = "the manuscript in manuscripts/GL26/"
+tex = "manuscripts/GL26/main.tex"
+
+[LP26]
+authors = ["Pat Lank", "Bregje Pauwels"]
+title = "Gluing weak approximability along recollements"
+arxiv = "2610.22161"
+doi = ""
+zbmath = ""
+version = "the manuscript in manuscripts/LP26/"
+tex = "manuscripts/LP26/main.tex"
+
+[Nee96]
+authors = ["Amnon Neeman"]
+title = "The Grothendieck duality theorem via Bousfield's techniques and Brown representability"
+arxiv = ""
+doi = "10.1090/S0894-0347-96-00174-9"
+zbmath = "0864.14008"
+version = "J. Am. Math. Soc. 9 (1996), no. 1, 205–236"
+
+[Nee23]
+authors = ["Amnon Neeman"]
+title = "An improvement on the base-change theorem and the functor f^!"
+arxiv = "1406.7599"
+doi = "10.1007/s41980-023-00768-6"
+zbmath = "1527.14038"
+version = "Bull. Iran. Math. Soc. 49 (2023), no. 3, Id/No 25"
+
+[Nee24]
+authors = ["Amnon Neeman"]
+title = "Bounded t-structures on the category of perfect complexes"
+arxiv = ""
+doi = "10.4310/ACTA.2024.v233.n2.a2"
+zbmath = "7983480"
+version = "Acta Math. 233 (2024), no. 2, 239-284"
+
+[Lip09]
+authors = ["Joseph Lipman"]
+title = "Notes on derived functors and Grothendieck duality"
+arxiv = ""
+doi = "10.1007/978-3-540-85420-3"
+zbmath = "1163.14001"
+version = "Foundations of Grothendieck duality for diagrams of schemes, Lecture Notes in Math. 1960 (2009)"
+
+[Lan26c]
+authors = ["Pat Lank"]
+title = "Dualizing complexes and t-structures for algebraic spaces"
+arxiv = "2602.20742"
+doi = ""
+zbmath = ""
+version = "arXiv:2602.20742"
+
+[CHNS24]
+authors = ["Alberto Canonaco", "Christian Haesemeyer", "Amnon Neeman", "Paolo Stellari"]
+title = "The passage among the subcategories of weakly approximable triangulated categories"
+arxiv = "2402.04605"
+doi = ""
+zbmath = ""
+version = "arXiv:2402.04605"
+
+[AIL11]
+authors = ["Luchezar Avramov", "Srikanth B. Iyengar", "Joseph Lipman"]
+title = "Reflexivity and rigidity for complexes. II: Schemes"
+arxiv = ""
+doi = "10.2140/ant.2011.5.379"
+zbmath = "1246.14005"
+version = "Algebra Number Theory 5 (2011), no. 3, 379–429"
+
+[ILN15]
+authors = ["Srikanth B. Iyengar", "Joseph Lipman", "Amnon Neeman"]
+title = "Relation between two twisted inverse image pseudofunctors in duality theory"
+arxiv = ""
+doi = "10.1112/S0010437X14007672"
+zbmath = "1348.13022"
+version = "Compos. Math. 151 (2015), no. 4, 735–764"
+
+[ST01]
+authors = ["Paul Seidel", "Richard Thomas"]
+title = "Braid group actions on derived categories of coherent sheaves"
+arxiv = ""
+doi = "10.1215/S0012-7094-01-10812-0"
+zbmath = "1092.14025"
+version = "Duke Math. J. 108 (2001), no. 1, 37–108"
+
+[KS74]
+authors = ["G. M. Kelly", "Ross Street"]
+title = "Review of the elements of 2-categories"
+arxiv = ""
+doi = "10.1007/BFb0063096"
+zbmath = "0284.00002"
+version = "Category seminar (Sydney, 1972/1973), Lect. Notes Math. 420 (1974)"
+
+[Kel74]
+authors = ["G. M. Kelly"]
+title = "Doctrinal adjunction"
+arxiv = ""
+doi = "10.1007/bfb0063105"
+zbmath = "0334.18004"
+version = "Category Sem., Proc., Sydney 1972/1973, Lect. Notes Math. 420, 257-280 (1974)"
+
+[Stacks]
+authors = ["The Stacks Project Authors"]
+title = "The Stacks Project"
+arxiv = ""
+doi = ""
+zbmath = ""
+version = "tags as in AxiomMath/Stacks at commit f56a316"

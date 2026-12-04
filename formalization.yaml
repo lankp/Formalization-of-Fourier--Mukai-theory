@@ -1,0 +1,76 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "FourierMukai"
+  authors: [Pat Lank, Elías Guisado Villalgordo, Bregje Pauwels]
+  description: >-
+    An open-source repository of Lean 4 formalizations in Fourier–Mukai theory and
+    related subjects (derived categories of algebraic spaces, relative integral
+    transforms, base change and duality, triangulated categories).  It formalizes in
+    full *Relative Fourier–Mukai theory for algebraic spaces* (Guisado Villalgordo–Lank,
+    arXiv:2609.01298) and *Gluing weak approximability along recollements*
+    (Lank–Pauwels, arXiv:2610.22161), with what their proofs need from other works
+    (docs/LITERATURE.md).  The dependency is Mathlib; the AxiomMath/Stacks foundations
+    the library uses are being adapted into the repository with attribution.
+  responsible_maintainers: [Pat Lank]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Relative Fourier–Mukai theory for algebraic spaces"
+    authors: [Elías Guisado Villalgordo, Pat Lank]
+    id: "arXiv:2609.01298"
+    type: "article"
+    relationship: "formalizes"
+    note: >-
+      Every numbered result, over algebraic spaces; the reference is the manuscript in
+      manuscripts/GL26/.  Per-result map: results/COVERAGE.md.
+  - title: "Gluing weak approximability along recollements"
+    authors: [Pat Lank, Bregje Pauwels]
+    id: "arXiv:2610.22161"
+    type: "article"
+    relationship: "formalizes"
+    note: >-
+      Every numbered result, over algebraic spaces; the reference is the manuscript in
+      manuscripts/LP26/.  Per-result map: results/COVERAGE.md.
+  - title: "The Stacks Project"
+    authors: [The Stacks project authors]
+    id: "https://stacks.math.columbia.edu"
+    type: "book"
+    relationship: "uses"
+    note: >-
+      Foundational statements, through AxiomMath/Stacks; every result carries its tag.
+
+classification:
+  arxiv: [math.AG, math.CT]
+  msc2020: [14F08, 18G80, 14A20, 18E30]
+
+status:
+  scope: >-
+    GL26 and LP26 in full, and the parts of other works listed in docs/LITERATURE.md.
+    The code is being refactored to Mathlib's standard (docs/STYLE.md).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  sorry_location: >-
+    None; the open items are listed in results/TODO.md.
+  axioms: [propext, Classical.choice, Quot.sound]
+  build: >-
+    `lake exe cache get && lake build` (Lean and Mathlib v4.35.0); the
+    algebraic-space layer: `lake build Spaces`; full verification against the
+    AxiomMath theorems: `lake build SpacesVerified` (16 GB of memory and 16 GB of swap).
+
+assumptions:
+  - name: "AxiomMath/Stacks"
+    used_for: >-
+      a build dependency until its code used here is adapted into the repository:
+      definitions of algebraic spaces, D(O_X)
+      on the small étale site, D_qc, Perf, Lf^*, Rf_*, the derived tensor, and the
+      Stacks Project theorems the papers cite, each marked with its tag.
+    in_tree: >-
+      lakefile.toml (pinned Lake dependency, commit f56a316); results/AXIOMMATH_TAGS.md
+      (every Stacks tag used, with its AxiomMath declaration); results/AXIOMMATH_MAP.md
+      (fidelity audit of the definitions); results/STACKS_POLICY.md (policy);
+      Spaces/AxiomMathInputs.lean and SpacesVerified/ (tagged inputs and their
+      discharge); results/OPEN_INPUTS.md (the named hypotheses of the older layer
+      FourierMukai/Scheme/).

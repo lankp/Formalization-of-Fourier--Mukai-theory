@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "{ [ -f /home/user/.swapfile ] && ! swapon --show=NAME --noheadings | grep -q /home/user/.swapfile && swapon /home/user/.swapfile; [ \"$(sysctl -n vm.max_map_count)\" -lt 262144 ] && sysctl -qw vm.max_map_count=262144; } >/dev/null 2>&1 || true",
+            "timeout": 30,
+            "statusMessage": "Restoring swap and vm.max_map_count"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+/.lake
+*.olean
+*.ilean
+/.scratch
+/.skill
+/attachments
+/.ultramath
+__pycache__/
