@@ -1,0 +1,125 @@
+name: CI
+
+# Verification setup modelled on
+# https://github.com/mattrobball/BridgelandStability:
+#   * a Lake build against Mathlib's olean cache (`lake exe cache get`), and
+#   * an independent check of the *statements* the project claims.
+#
+# Both run in one job: the statement check needs exactly the oleans the build
+# produces.
+
+on:
+  push:
+    # A documentation-only push does not change anything the build or the
+    # statement check can see.  `results/statement-baseline.txt` is deliberately
+    # NOT ignored: it is the file the statement check compares against.
+    paths-ignore:
+      - '**.md'
+      - 'ci/**'
+      - 'attachments/**'
+      - 'manuscripts/**'
+      - 'LICENSE'
+      - 'formalization.yaml'
+  pull_request:
+    paths-ignore:
+      - '**.md'
+      - 'ci/**'
+      - 'attachments/**'
+      - 'manuscripts/**'
+      - 'LICENSE'
+      - 'formalization.yaml'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-check:
+    name: Build and statement check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      # `lake-manifest.json` pins the resolution; `lake update` clones Mathlib
+      # (about 70s), which is cheaper here than leaving the clone to
+      # `lake exe cache get` (results/VERIFICATION.md).
+      - name: Resolve dependencies
+        run: lake update
+
+      # Two caches: the project's own oleans, and the dependency build
+      # directories that `lake exe cache get` would otherwise repopulate from
+      # the network.  Measured: 1.9 GB compressed together, which is the whole
+      # repository's cache footprint and well inside GitHub's 10 GB budget.
+      # Restoring costs about 72s and saves about 330s of compilation.  It also
+      # runs before the packages exist, which is fine: `lake exe cache get`
+      # fetches the sources into the restored directory tree (tested).
+      - name: Restore olean cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            .lake/build
+            .lake/packages/*/.lake/build
+          key: oleans-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-${{ hashFiles('**/*.lean') }}
+          restore-keys: |
+            oleans-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-
+
+      # Fast when the cache above restored: it then only checks hashes.
+      - name: Get Mathlib cache
+        run: lake exe cache get
+
+      - name: Build
+        run: lake build
+
+      # The end-to-end verification of the default library (`scripts/verify_all.sh --ci`):
+      # no error, the axioms of FourierMukai/Audit.lean and of the pinned statements within
+      # propext, Classical.choice, Quot.sound, no `sorry`/`axiom` in the sources, the
+      # statements identical to results/statement-baseline.txt, the tags, the documents.
+      # `Spaces` and `SpacesVerified` are too large for CI: `scripts/verify_all.sh` (and
+      # `--full`) run them on the sessions that keep those builds.  `lake build` above is
+      # repeated inside, as a no-op.
+      - name: End-to-end verification (default library)
+        run: ./scripts/verify_all.sh --ci
+        env:
+          LOGDIR: .scratch/verify-all
+
+      # The self-tests of the scripts that guard renames (pins modulo a rename table) and
+      # tags (the numbers and labels of the manuscripts).
+      - name: Self-tests of the rename and tag scripts
+        run: |
+          python3 scripts/check_renames.py --self-test
+          python3 scripts/tags.py --self-test
+
+      # Advisory: the older layer `FourierMukai/Scheme/` does not meet Mathlib's
+      # linter standard, so these steps report without failing the run.  They are
+      # separate steps so that the style linter runs whatever the declaration
+      # linter finds; the statement check above is the blocking quality gate.
+      - name: Declaration linter (advisory)
+        continue-on-error: true
+        run: lake exe runLinter
+        env:
+          LAKE_NO_CACHE: "1"
+
+      - name: Style linter (advisory)
+        continue-on-error: true
+        run: lake exe lint-style
+        env:
+          LAKE_NO_CACHE: "1"
+
+      - name: Upload the logs of the end-to-end verification
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verify-all
+          path: .scratch/verify-all/
+          if-no-files-found: ignore
+          retention-days: 7
