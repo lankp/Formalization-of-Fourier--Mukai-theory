@@ -54,16 +54,16 @@ FourierMukai/                      the library (namespaces as in Mathlib)
   IntegralTransform/               kernels, integral transforms, adjoints, equivalences,
                                    base change and the Fourier–Mukai loci
   Examples/                        examples and non-vacuity instances
-FourierMukaiTest/                  the formalized manuscripts (GL26/, LP26/), statement pins,
-                                   axiom audit
+FourierMukaiTest/                  statement pins, axiom audit
 docs/                              style guide, literature, coverage map, verification
 manuscripts/                       the TeX sources of the formalized manuscripts
 sources.toml, scripts/, ci/
 ```
 
-The library states each result in the generality that fits it; a manuscript's numbered results
-are derived from it in `FourierMukaiTest/<key>/`, each tagged with its TeX label
-(`@[paper GL26 "label"]`).  Declarations live in Mathlib's namespaces, files are named by
+The library states each result in the generality that fits it.  The results of the manuscripts
+and of the literature are spread through it by subject, each tagged with its source
+(`@[paper GL26 "label"]`, `@[stacks XXXX]`); `results/COVERAGE.md` maps every numbered result to
+its declaration.  Declarations live in Mathlib's namespaces, files are named by
 subject, and the code follows Mathlib's style guide, naming conventions and documentation
 requirements ([`docs/STYLE.md`](docs/STYLE.md)).
 

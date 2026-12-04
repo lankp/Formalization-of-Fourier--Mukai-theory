@@ -40,9 +40,9 @@ silent, Mathlib's pages decide; where code and this file disagree, the code is c
   library, `…M1.lean` are not allowed).
 * **Layout** (`CLAUDE.md`, "Architecture"): general results in `FourierMukai/ForMathlib/` at the
   path Mathlib would give them; adapted AxiomMath code in `FourierMukai/Stacks/` at AxiomMath's
-  path; the rest of the library by subject; a manuscript's numbered results in
-  `FourierMukaiTest/<key>/`.  One subject per file; split files that grow past a few hundred
-  lines.
+  path; the rest of the library by subject, the results of the manuscripts and of the literature
+  included, which have no directory of their own.  One subject per file; split files that grow past
+  a few hundred lines.
 * A new module goes into its root import file, with an `#print axioms` line in the audit file of
   `FourierMukaiTest`; headline results are pinned in the statement checks.
 
@@ -51,8 +51,8 @@ silent, Mathlib's pages decide; where code and this file disagree, the code is c
 Declarations live in the namespaces Mathlib would use for their subject
 (`CategoryTheory.Triangulated`, `CategoryTheory.Adjunction`, `AlgebraicGeometry.AlgebraicSpace`,
 …), so that dot notation works; there is no project namespace.  A name that would clash with
-Mathlib is a sign of duplication: use Mathlib's declaration.  The results of a manuscript in
-`FourierMukaiTest/<key>/` live in the namespace `<key>` (`GL26`, `LP26`).
+Mathlib is a sign of duplication: use Mathlib's declaration.  The results of a manuscript live
+in the namespace of their subject; no namespace is named after a source.
 
 ## Naming
 
@@ -131,10 +131,11 @@ Mathlib's naming conventions, in particular:
   `@[paper GL26 "lem:left_adjoint"]`, optionally with a third string for a part or a variant
   (`"(2)"`, `"general form"`).  The tag of a result is `<key>:<TeX label>`; a source without TeX
   labels is tagged by number (`@[paper ST01 "2.10"]`).
-* Exactly one declaration per tag (and part) is the paper's result, in
-  `FourierMukaiTest/<key>/`; its docstring begins with the number and label
-  (`**Lemma 7.4** (`lem:morph_adj`)`) and says how it relates to the printed statement when they
-  differ.  General forms in the library may carry the same tag with a variant string.
+* Exactly one declaration per tag (and part) is the paper's result, in the file of its subject:
+  the library's statement itself when it implies the printed one, or else a corollary next to
+  it.  Its docstring begins with the number and label (`**Lemma 7.4** (`lem:morph_adj`)`) and
+  says how it relates to the printed statement when they differ.  General forms may carry the
+  same tag with a variant string.
 * The sources are registered in `sources.toml` (key, authors, title, arXiv identifier, DOI,
   zbMATH number, the version formalized, the path of its TeX if it is in `manuscripts/`).
   `scripts/tags.py` checks the tags against the manuscripts' labels and generates the tables;

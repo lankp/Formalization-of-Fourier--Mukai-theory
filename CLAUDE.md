@@ -12,8 +12,13 @@ message.
 **An open-source repository of Lean 4 formalizations in Fourier–Mukai theory and related
 subjects**, which formally verifies the maintainer's work (GL26, LP26, and later preprints) and
 offers a library others can use.  It is not a textbook.  The formalizations of the literature
-are listed in [`docs/LITERATURE.md`](docs/LITERATURE.md); every result of a source carries a tag
-(`docs/STYLE.md`), and `results/COVERAGE.md` and `results/TODO.md` are generated from the tags.
+are listed in [`docs/LITERATURE.md`](docs/LITERATURE.md).
+
+**The manuscripts and the literature live in the library.**  Their results are not collected in
+a layer of their own: each is a declaration of the library, in the directory and file of its
+subject, tagged with its source (`@[paper GL26 "label"]`, `@[stacks XXXX]`; `docs/STYLE.md`).
+The tags, not the file layout, map a source to the library: `results/COVERAGE.md` and
+`results/TODO.md` are generated from them.
 
 **Standard**: Mathlib's quality throughout, as set out in `docs/STYLE.md`.
 
@@ -37,8 +42,7 @@ FourierMukai/                      the library (namespaces as in Mathlib)
   IntegralTransform/               kernels, integral transforms, their adjoints, equivalences,
                                    base change and loci
   Examples/                        examples and non-vacuity instances
-FourierMukaiTest/                  the formalized manuscripts (FourierMukaiTest/GL26/, …/LP26/),
-                                   statement pins, the axiom audit
+FourierMukaiTest/                  statement pins, the axiom audit
 docs/                              STYLE.md, LITERATURE.md, the coverage map, verification
 manuscripts/  sources.toml  scripts/  ci/
 ```
@@ -47,8 +51,8 @@ manuscripts/  sources.toml  scripts/  ci/
   directory named after a paper or a section of one, files named by subject.
 * Declarations live in mathematical namespaces as in Mathlib (`CategoryTheory.Triangulated.…`,
   `AlgebraicGeometry.AlgebraicSpace.…`), not in a project namespace.
-* A manuscript's numbered results are in `FourierMukaiTest/<key>/`, each derived from the
-  library's general results.
+* The results of a manuscript or of the literature live where their subject does, each tagged
+  with its source; no directory, file or namespace is named after a source.
 * The current code is in `FourierMukai/`, `WeakApprox/`, `Spaces/`, `SpacesVerified/` and the
   `StatementCheck*.lean` files; wave A moves it into this tree and deletes the older layer
   `FourierMukai/Scheme/`.
@@ -75,9 +79,9 @@ manuscripts/  sources.toml  scripts/  ci/
    descriptive, and `COVERAGE.md` stays an exact map from results to declarations.
 7. **Generality.**  The library states each result in the generality that fits it (Mathlib's
    practice: the weakest natural hypotheses, the general setting, Mathlib's normal forms), not
-   in a manuscript's wording; a manuscript's statement is derived from it in
-   `FourierMukaiTest/<key>/`.  A statement is not generalized beyond what the library uses or
-   what comes for free.
+   in a manuscript's wording.  The tagged declaration of a manuscript's result is that
+   statement when it implies the printed one, or else a corollary next to it in the same file.
+   A statement is not generalized beyond what the library uses or what comes for free.
 
 ## Manuscripts
 
@@ -93,14 +97,14 @@ The library is to be published at `fouriermukai.github.io`, a static site in the
 Stacks Project that is built at a later stage (after wave B, before the first release).  It is
 generated from the repository, so that every fact has one source:
 
-* parts are the top directories of `FourierMukai/` and a part "Papers" from
-  `FourierMukaiTest/<key>/`; chapters are subject directories; sections are modules, opened by
-  their module docstrings; items are declarations: the docstring rendered as TeX, the Lean
-  statement, the axioms, what it uses and what uses it, and a link to its source at the release
-  commit;
+* parts are the top directories of `FourierMukai/`; chapters are subject directories; sections are
+  modules, opened by their module docstrings; items are declarations: the docstring rendered as TeX,
+  the Lean statement, the axioms, what it uses and what uses it, and a link to its source at the
+  release commit;
 * each numbered result of a manuscript has a page at its tag `<key>:<TeX label>`: the printed
-  statement from `manuscripts/<key>/main.tex`, its declaration, how the two relate, and its row
-  of `COVERAGE.md`;
+  statement from `manuscripts/<key>/main.tex`, its declaration where it lives in the library,
+  how the two relate, and its row of `COVERAGE.md`; each source has an index page listing its
+  results in order;
 * items receive permanent tags at the first release (a tags file from tag to declaration), so
   links survive renames; Stacks tags link to the Stacks Project's pages;
 * a Lean script exports the declarations and a Python generator renders the pages with MathJax;
@@ -143,12 +147,12 @@ scripts/verify_all.sh --full            # also SpacesVerified: on the full build
    name.  (The existing premises, and the named hypotheses of the older layer listed in
    `results/OPEN_INPUTS.md`, are removed by wave A.)
 3. **Every numbered result of a formalized manuscript is proved.**  It has a tagged declaration
-   in `FourierMukaiTest/<key>/` whose statement implies the printed one, in the form and
-   generality that fit the library; its docstring says how it relates to the printed statement
-   when they differ.  The proof need not follow the manuscript's route.  A rendering that is
-   weaker than the printed statement, or false, is not accepted: the missing mathematics is
-   formalized, or the precise point is put to the maintainer, and until then the result is an
-   open item of `results/TODO.md`.
+   in the library, in the file of its subject, whose statement implies the printed one, in the
+   form and generality that fit the library; its docstring says how it relates to the printed
+   statement when they differ.  The proof need not follow the manuscript's route.  A rendering
+   that is weaker than the printed statement, or false, is not accepted: the missing
+   mathematics is formalized, or the precise point is put to the maintainer, and until then the
+   result is an open item of `results/TODO.md`.
 4. **Pinned statements change only with the orchestrator.**  The baselines in
    `results/statement-baseline*.txt` are re-recorded only by the orchestrator (after
    `scripts/check_renames.py` for a renaming task), or by the verifier for additions only.
