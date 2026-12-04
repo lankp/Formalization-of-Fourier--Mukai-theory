@@ -165,9 +165,10 @@ Report the outcome of each step; say which were skipped.
   not edit `COVERAGE.md` or `manuscripts/`.
 * The orchestrator, on each report: merges, verifies, reads statements against the manuscript,
   updates `COVERAGE.md` by TeX label (`scripts/coverage_row.py`), regenerates `TODO.md`
-  (`scripts/todo.py`) and `PROGRESS.md` (`scripts/progress.py`), updates `README.md` and
-  `docs/`, pushes `main`, and gives the worker its next task.  `python3 scripts/check_docs.py`
-  must report no problem.
+  (`scripts/todo.py`) and `PROGRESS.md` (`scripts/progress.py`), pushes `main`, and gives the
+  worker its next task.  **Every Markdown file is brought up to date after each finished
+  task**, merged or not (`README.md`, this file, `docs/`, `results/`).  `python3
+  scripts/check_docs.py` must report no problem.
 * **Usage.**  At most six sessions work at once, the verifier included; a session stopped by a
   usage limit waits and is resumed after the reset.
 * **Documentation describes the current state only**, in the present tense: no history, no
